@@ -1,0 +1,61 @@
+:root{--text:#26304a;--muted:#6b7a99;--grid:#e8edf7;--border:#e3e9f5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;min-height:100vh;background:linear-gradient(135deg,#eaf2ff 0%,#f6f0ff 50%,#fff0f5 100%) fixed}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:22px}
+h1{font-size:26px;margin:0 0 4px;background:linear-gradient(90deg,#4f8cff,#9b7bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:14px;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:6px;background:#e7faf3;color:#16a37f;font-weight:600;font-size:12px;padding:3px 10px;border-radius:99px}
+.live.off{background:#f1f3f9;color:var(--muted)}
+.live i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 1.6s infinite}
+.live.off i{animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,127,.5)}70%{box-shadow:0 0 0 8px rgba(22,163,127,0)}100%{box-shadow:0 0 0 0 rgba(22,163,127,0)}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:12px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(79,140,255,.08);transition:transform .15s,box-shadow .15s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(79,140,255,.18)}
+.btn.primary{background:linear-gradient(90deg,#4f8cff,#9b7bff);color:#fff;border:0}
+.spin{display:inline-block}.loading .spin{animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.card,.panel{background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 6px 24px rgba(90,110,170,.08)}
+.rise{opacity:0;animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{padding:16px 18px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover,.panel:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(90,110,170,.16)}
+.panel{transition:transform .2s,box-shadow .2s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c)}
+.card::after{content:"";position:absolute;right:-30px;top:-30px;width:100px;height:100px;border-radius:50%;background:var(--c);opacity:.12}
+.card .l{font-size:12px;color:var(--muted);font-weight:600}
+.card .v{font-size:28px;font-weight:700;margin-top:4px}
+.card .v small{font-size:14px;color:var(--muted);font-weight:600;margin-left:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:16px}
+.panel{padding:18px}
+.panel.full{grid-column:1/-1}
+.panel h2{font-size:17px;margin:0}
+.panel p{margin:2px 0 10px;color:var(--muted);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--muted);font-size:11px;font-family:inherit}
+svg .ax{font-size:12px;font-weight:600}
+.line{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.area{opacity:0;animation:fade 1s .8s forwards}
+@keyframes fade{to{opacity:1}}
+.pt{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.cap{font-size:13px;margin-top:8px;background:#f4f7ff;border-radius:10px;padding:8px 12px}
+.err{color:#d92d20;font-size:13px;margin-bottom:12px}
+
+/* --- Monitor del Lakehouse --- */
+.chart-box{position:relative;height:320px}
+.bar{height:8px;border-radius:99px;background:#eef2fb;margin-top:10px;overflow:hidden}
+.bar div{height:100%;border-radius:99px;background:linear-gradient(90deg,#4f8cff,#9b7bff);transition:width .6s ease}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px;padding:3px 10px;border-radius:99px;background:#f1f3f9;color:var(--muted)}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.live{background:#e7faf3;color:#16a37f}
+.pill.live i{animation:pulse 1.6s infinite}
+.pill.stale{background:#fff6e0;color:#b7791f}
+.pill.offline{background:#fde8e8;color:#d92d20}
+
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
