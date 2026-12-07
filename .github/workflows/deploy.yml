@@ -24,7 +24,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_API_BASE_URL: ${{ vars.https://monitordl.viccoding.dev }}
+          VITE_API_BASE_URL: https://monitordl.viccoding.dev 
 
       - name: Crear el proyecto (solo se necesita la primera vez)
         uses: cloudflare/wrangler-action@v3
